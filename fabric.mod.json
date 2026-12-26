@@ -1,0 +1,3 @@
+{ "schemaVersion": 1, "id": "donutgiveaway", "version": "1.1.1", "name": "Donut Giveaway",
+  "environment": "client", "entrypoints": { "client": ["se.giveaway.GiveawayMod"] },
+  "depends": { "fabricloader": ">=0.19.5", "minecraft": "~26.3", "fabric-api": "*" } }
