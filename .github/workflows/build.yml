@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: |
+          mkdir -p src/main/java/se/giveaway src/main/resources/assets/donutgiveaway/lang gradle/wrapper
+          mv *.java src/main/java/se/giveaway/
+          mv fabric.mod.json src/main/resources/
+          mv en_us.json src/main/resources/assets/donutgiveaway/lang/
+          mv gradle-wrapper.* gradle/wrapper/
+      - run: bash gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: build/libs/*.jar
